@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S KYO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-header" id="mainHeader">
+  <div class="search-row">
+    <button class="icon-btn" onclick="switchPage('me')">✉️</button>
+    <div class="search-bar">
+      <input type="text" id="searchInput" onkeyup="searchProducts()" placeholder="ابحث في S KYO...">
+      <button onclick="searchProducts()">🔍</button>
+    </div>
+    <button class="icon-btn" onclick="openPublishIfMerchant()" id="topActionBtn" title="نشر منتج">➕</button>
+  </div>
+  <div class="top-tabs">
+    <div class="top-tab active" onclick="filterTop('all',this)">الكل</div>
+    <div class="top-tab" onclick="filterTop('نساء',this)">نساء</div>
+    <div class="top-tab" onclick="filterTop('رجال',this)">رجال</div>
+    <div class="top-tab" onclick="filterTop('أطفال',this)">أطفال</div>
+    <div class="top-tab" onclick="filterTop('إلكترونيات',this)">إلكترونيات</div>
+    <div class="top-tab" onclick="filterTop('عطور',this)">عطور</div>
+    <div class="top-tab" onclick="filterTop('أحذية وحقائب',this)">أحذية وحقائب</div>
+  </div>
+</header>
+
+<section id="page-store">
+  <div class="hero-banner">
+    <div class="hero-text">
+      <span>S KYO العالمي • سوريا وأوروبا وآسيا</span>
+      <h2>أكثر من مليون منتج رائج</h2>
+      <p style="font-size:12px;opacity:.9">تسوق مباشرة من التجار بأفضل الأسعار</p>
+      <button class="hero-btn" onclick="switchPage('trends')">اكتشف الترندات</button>
+    </div>
+    <div style="font-size:48px">🛍️</div>
+  </div>
+  <div class="promo-strip">
+    <div>🚚 شحن دولي ومحلي سريع</div>
+    <div>🛡️ دفع آمن: شام كاش • USDT • بطاقة</div>
+  </div>
+  <div class="circles-grid">
+    <div class="circle-item" onclick="filterTop('نساء')"><div class="circle-img">👗</div><p>فساتين</p></div>
+    <div class="circle-item" onclick="filterTop('رجال')"><div class="circle-img">👔</div><p>رجال</p></div>
+    <div class="circle-item" onclick="filterTop('أطفال')"><div class="circle-img">🧸</div><p>أطفال</p></div>
+    <div class="circle-item" onclick="filterTop('إلكترونيات')"><div class="circle-img">🎧</div><p>إلكترونيات</p></div>
+    <div class="circle-item" onclick="filterTop('عطور')"><div class="circle-img">🧴</div><p>عطور</p></div>
+    <div class="circle-item" onclick="filterTop('أحذية وحقائب')"><div class="circle-img">👜</div><p>حقائب</p></div>
+    <div class="circle-item" onclick="filterTop('نساء')"><div class="circle-img">👚</div><p>ملابس علوية</p></div>
+    <div class="circle-item" onclick="filterTop('إلكترونيات')"><div class="circle-img">⌚</div><p>ساعات ذكية</p></div>
+    <div class="circle-item" onclick="filterTop('عطور')"><div class="circle-img">💄</div><p>تجميل</p></div>
+    <div class="circle-item" onclick="filterTop('all')"><div class="circle-img">🔥</div><p>عروض اليوم</p></div>
+  </div>
+  <div class="filter-pills">
+    <button class="pill active" onclick="sortProducts('all',this)">من أجلك</button>
+    <button class="pill" onclick="sortProducts('new',this)">✨ مدخلات جديدة</button>
+    <button class="pill" onclick="sortProducts('cheap',this)">🏷️ الأقل سعراً</button>
+  </div>
+  <div class="products-grid" id="storeProductsGrid"></div>
+</section>
+
+<section id="page-cats" class="hidden">
+  <div class="cat-layout">
+    <div class="cat-sidebar" id="catSidebar"></div>
+    <div class="cat-content" id="catContent"></div>
+  </div>
+</section>
+
+<section id="page-trends" class="hidden">
+  <div style="background:#222;color:#fff;padding:16px">
+    <h2 style="font-size:18px">🔥 ترندات S KYO الرائجة</h2>
+    <p style="font-size:12px;color:#ccc;margin-top:4px">الأكثر طلباً في سوريا وأوروبا وآسيا</p>
+  </div>
+  <div class="products-grid" id="trendsProductsGrid" style="margin-top:10px"></div>
+</section>
+<section id="page-cart" class="hidden">
+  <div style="background:#fff;padding:14px;text-align:center;border-bottom:1px solid #eee">
+    <h3 style="font-size:16px">حقيبة التسوق</h3>
+    <p style="font-size:11px;color:#666;margin-top:4px">📍 الشحن متاح إلى: سوريا • أوروبا • آسيا</p>
+  </div>
+  <div id="cartList" style="padding:12px"></div>
+  <div id="checkoutBox" class="hidden" style="background:#fff;margin:10px;padding:14px;border-radius:10px">
+    <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:15px;margin-bottom:12px">
+      <span>المجموع الكلي:</span><span id="cartTotal" style="color:#fa6338">$0</span>
+    </div>
+    <p style="font-size:12px;font-weight:bold;margin-bottom:8px">اختر وسيلة الدفع:</p>
+    <button class="pay-opt" onclick="payWith('USDT')"><span>💎 عملات رقمية (USDT TRC20)</span><span style="color:green;font-size:11px">عالمي</span></button>
+    <button class="pay-opt" onclick="payWith('ShamCash')"><span>📱 شام كاش (ShamCash)</span><span style="color:#0066cc;font-size:11px">سوريا</span></button>
+    <button class="pay-opt" onclick="payWith('Card')"><span>💳 بطاقة بنكية (Visa / MasterCard)</span><span style="color:#6600cc;font-size:11px">أوروبا وآسيا</span></button>
+    <div id="payDetails" class="pay-box hidden"></div>
+  </div>
+</section>
+
+<section id="page-me" class="hidden">
+  <div class="me-header">
+    <div>
+      <div class="me-login-title" id="meUserTitle" onclick="openModal('authModal')">تسجيل الدخول / تسجيل الاشتراك &gt;</div>
+      <div id="meUserRole" style="font-size:11px;color:#777;margin-top:3px">سجل بحسابك الحقيقي أو Google</div>
+    </div>
+    <div style="display:flex;gap:12px;font-size:20px">
+      <span onclick="openModal('settingsModal')" style="cursor:pointer">⚙️</span>
+    </div>
+  </div>
+
+  <div id="merchantPanel" class="me-box hidden" style="border:1px solid #ff5500">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="color:#ff5500;font-size:14px">🏪 لوحة التاجر الخاص</b>
+      <span id="planBadge" style="background:#dcfce7;color:#166534;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:bold">الخطة أ: 0% عمولة</span>
+    </div>
+    <p style="font-size:11px;color:#555;margin:6px 0 10px">انشر منتجاتك مباشرة لتظهر لجميع الزبائن في المتجر.</p>
+    <button class="btn-black" style="background:#ff5500" onclick="openModal('publishModal')">+ نشر منتج جديد الآن</button>
+  </div>
+
+  <div id="adminPanel" class="me-box hidden" style="border:1px solid #111;background:#fafafa">
+    <b style="font-size:14px">👑 لوحة تحكم الوسيط (إدارة S KYO)</b>
+    <p style="font-size:11px;color:#555;margin:4px 0 10px">التحكم اليدوي بالانتقال إلى الخطة ب (النسبة والاشتراكات):</p>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <input type="number" id="commissionInput" class="inp" style="margin:0" placeholder="نسبة العمولة % (مثلاً 5)">
+      <button class="btn-black" style="width:auto;padding:0 14px" onclick="activatePlanB()">تفعيل</button>
+    </div>
+    <button class="btn-google" style="margin:0;font-size:11px" onclick="resetPlanA()">العودة للخطة أ (مجاني 0%)</button>
+  </div>
+
+  <div class="me-box">
+    <div style="font-weight:bold;font-size:13px">طلبي</div>
+    <div class="me-row">
+      <div class="me-icon-item" onclick="showInfo('الطلبات غير المدفوعة','لا توجد لديك طلبات معلقة بانتظار الدفع حالياً.')"><div>💳</div>غير مدفوع</div>
+      <div class="me-icon-item" onclick="showInfo('طلبات قيد التجهيز','يتم تجهيز طلباتك المؤكدة من قبل التجار خلال 24 ساعة.')"><div>📦</div>قيد التجهيز</div>
+      <div class="me-icon-item" onclick="showInfo('الطلبات المشحونة','ستظهر هنا أرقام تتبع الشحنات الخاصة بك في سوريا وأوروبا وآسيا.')"><div>🚚</div>تم الشحن</div>
+      <div class="me-icon-item" onclick="showInfo('التقييمات والتعليقات','يمكنك تقييم المنتجات والتجار بعد استلام طلبك.')"><div>💬</div>تعليق</div>
+    </div>
+  </div>
+
+  <div class="me-box">
+    <div class="me-row">
+      <div class="me-icon-item" onclick="openModal('settingsModal')"><div>🌐</div>البلد والعملة</div>
+      <div class="me-icon-item" onclick="showInfo('خدمة عملاء S KYO','نحن هنا لمساعدتك كوسيط ضامن لحقوق الزبون والتاجر.<br><b>واتساب الدعم المباشر:</b> +963 9XX XXX XXX')"><div>🎧</div>خدمة العملاء</div>
+      <div class="me-icon-item" onclick="showInfo('سياسة الخصوصية والوساطة','منصة S KYO تعمل كوسيط آمن بين التجار والزبائن في سوريا وأوروبا وآسيا. جميع بياناتك محمية بالكامل.')"><div>🛡️</div>الخصوصية</div>
+      <div class="me-icon-item" onclick="logoutUser()"><div>🚪</div>خروج</div>
+    </div>
+  </div>
+</section>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-store" onclick="switchPage('store')"><span class="ico"><b>S</b></span><span>متجر</span></button>
+  <button class="nav-item" id="nav-cats" onclick="switchPage('cats')"><span class="ico">🔍</span><span>الفئات</span></button>
+  <button class="nav-item" id="nav-trends" onclick="switchPage('trends')"><span class="ico">🚀</span><span>ترندات</span></button>
+  <button class="nav-item" id="nav-cart" onclick="switchPage('cart')"><span class="ico">🛒</span><span class="nav-badge" id="cartBadge">0</span><span>حقيبة التسوق</span></button>
+  <button class="nav-item" id="nav-me" onclick="switchPage('me')"><span class="ico">👤</span><span>أنا</span></button>
+</nav>
+
+<div id="authModal" class="modal">
+  <div class="modal-card">
+    <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+    <h3 style="text-align:center">الدخول إلى S KYO</h3>
+    <div class="role-tabs">
+      <button type="button" id="tabCust" class="role-tab active" onclick="setRole('customer')">حساب زبون</button>
+      <button type="button" id="tabMerch" class="role-tab" onclick="setRole('merchant')">حساب تاجر خاص</button>
+    </div>
+    <form onsubmit="submitAuth(event)">
+      <input type="text" id="authName" class="inp" required placeholder="الاسم الكامل أو اسم المتجر">
+      <input type="email" id="authEmail" class="inp" required placeholder="البريد الإلكتروني الحقيقي (example@gmail.com)">
+      <input type="password" id="authPass" class="inp" required minlength="6" placeholder="كلمة المرور (6 أحرف على الأقل)">
+      <button type="submit" class="btn-black">متابعة بالبريد الإلكتروني</button>
+    </form>
+    <button type="button" class="btn-google" onclick="loginWithGoogle()">
+      <b style="color:#4285F4;font-size:16px">G</b> المتابعة باستخدام Google
+    </button>
+  </div>
+</div>
+
+<div id="publishModal" class="modal">
+  <div class="modal-card">
+    <button class="close-btn" onclick="closeModal('publishModal')">&times;</button>
+    <h3 style="margin-bottom:12px">نشر منتج في S KYO</h3>
+    <form onsubmit="publishItem(event)">
+      <input type="text" id="pName" class="inp" required placeholder="اسم المنتج">
+      <input type="number" id="pPrice" class="inp" required placeholder="السعر ($)">
+      <select id="pCat" class="inp">
+        <option value="نساء">نساء</option>
+        <option value="رجال">رجال</option>
+        <option value="أطفال">أطفال</option>
+        <option value="إلكترونيات">إلكترونيات</option>
+        <option value="عطور">عطور</option>
+        <option value="أحذية وحقائب">أحذية وحقائب</option>
+      </select>
+      <label style="font-size:11px;color:#666;display:block;margin-bottom:4px">صورة المنتج من جهازك:</label>
+      <input type="file" id="pImg" accept="image/*" required class="inp" style="padding:6px">
+      <button type="submit" class="btn-black" style="background:#e6007e">نشر المنتج الآن</button>
+    </form>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal">
+  <div class="modal-card">
+    <button class="close-btn" onclick="closeModal('settingsModal')">&times;</button>
+    <h3 style="margin-bottom:12px">إعدادات الموقع والعملة</h3>
+    <label style="font-size:12px">اختر منطقتك:</label>
+    <select id="regionSelect" class="inp" onchange="updateCurrency()">
+      <option value="SY">سوريا (SY) - ليرة سورية / دولار</option>
+      <option value="EU">أوروبا (EU) - يورو €</option>
+      <option value="AS">آسيا والدول العربية - دولار $</option>
+    </select>
+    <button class="btn-black" onclick="closeModal('settingsModal')">حفظ</button>
+  </div>
+</div>
+
+
+</body>
+</html>
+<div id="infoModal" class="modal">
+  <div class="modal-card">
+    <button class="close-btn" onclick="closeModal('infoModal')">&times;</button>
+    <h3 id="infoTitle" style="margin-bottom:10px"></h3>
+    <div id="infoBody" style="font-size:13px;color:#444;line-height:1.6"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
