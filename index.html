@@ -40,7 +40,7 @@
   </div>
   <div class="promo-strip">
     <div>🚚 شحن دولي ومحلي سريع</div>
-    <div>🛡️ دفع آمن: شام كاش • USDT • بطاقة</div>
+    <div>💵 الدفع نقداً عند الاستلام</div>
   </div>
   <div class="circles-grid">
     <div class="circle-item" onclick="filterTop('نساء')"><div class="circle-img">👗</div><p>فساتين</p></div>
@@ -76,6 +76,7 @@
   </div>
   <div class="products-grid" id="trendsProductsGrid" style="margin-top:10px"></div>
 </section>
+
 <section id="page-cart" class="hidden">
   <div style="background:#fff;padding:14px;text-align:center;border-bottom:1px solid #eee">
     <h3 style="font-size:16px">حقيبة التسوق</h3>
@@ -86,11 +87,14 @@
     <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:15px;margin-bottom:12px">
       <span>المجموع الكلي:</span><span id="cartTotal" style="color:#fa6338">$0</span>
     </div>
-    <p style="font-size:12px;font-weight:bold;margin-bottom:8px">اختر وسيلة الدفع:</p>
-    <button class="pay-opt" onclick="payWith('USDT')"><span>💎 عملات رقمية (USDT TRC20)</span><span style="color:green;font-size:11px">عالمي</span></button>
-    <button class="pay-opt" onclick="payWith('ShamCash')"><span>📱 شام كاش (ShamCash)</span><span style="color:#0066cc;font-size:11px">سوريا</span></button>
-    <button class="pay-opt" onclick="payWith('Card')"><span>💳 بطاقة بنكية (Visa / MasterCard)</span><span style="color:#6600cc;font-size:11px">أوروبا وآسيا</span></button>
-    <div id="payDetails" class="pay-box hidden"></div>
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:8px;border-radius:8px;font-size:12px;color:#166534;margin-bottom:12px;text-align:center">
+      💵 <b>طريقة الدفع:</b> الدفع نقداً عند الاستلام
+    </div>
+    <p style="font-size:12px;font-weight:bold;margin-bottom:8px">أدخل بيانات التوصيل لإرسال طلبك:</p>
+    <input type="text" id="custName" class="inp" placeholder="الاسم الكامل للزبون" required>
+    <input type="text" id="custCity" class="inp" placeholder="المدينة / المحافظة والعنوان بالتفصيل" required>
+    <input type="tel" id="custPhone" class="inp" placeholder="رقم هاتفك أو الواتساب للتواصل" required>
+    <button class="btn-black" style="background:#16a34a;font-size:14px;padding:12px" onclick="sendOrderWhatsApp()">📲 إتمام الطلب عبر واتساب</button>
   </div>
 </section>
 
@@ -127,9 +131,9 @@
   <div class="me-box">
     <div style="font-weight:bold;font-size:13px">طلبي</div>
     <div class="me-row">
-      <div class="me-icon-item" onclick="showInfo('الطلبات غير المدفوعة','لا توجد لديك طلبات معلقة بانتظار الدفع حالياً.')"><div>💳</div>غير مدفوع</div>
+      <div class="me-icon-item" onclick="showInfo('الدفع عند الاستلام','جميع الطلبات في S KYO يتم دفع قيمتها نقداً عند استلام الطرد.')"><div>💵</div>عند الاستلام</div>
       <div class="me-icon-item" onclick="showInfo('طلبات قيد التجهيز','يتم تجهيز طلباتك المؤكدة من قبل التجار خلال 24 ساعة.')"><div>📦</div>قيد التجهيز</div>
-      <div class="me-icon-item" onclick="showInfo('الطلبات المشحونة','ستظهر هنا أرقام تتبع الشحنات الخاصة بك في سوريا وأوروبا وآسيا.')"><div>🚚</div>تم الشحن</div>
+      <div class="me-icon-item" onclick="showInfo('الطلبات المشحونة','يتم التواصل معك عبر الواتساب لتأكيد موعد وصول الشحنة.')"><div>🚚</div>تم الشحن</div>
       <div class="me-icon-item" onclick="showInfo('التقييمات والتعليقات','يمكنك تقييم المنتجات والتجار بعد استلام طلبك.')"><div>💬</div>تعليق</div>
     </div>
   </div>
@@ -137,7 +141,7 @@
   <div class="me-box">
     <div class="me-row">
       <div class="me-icon-item" onclick="openModal('settingsModal')"><div>🌐</div>البلد والعملة</div>
-      <div class="me-icon-item" onclick="showInfo('خدمة عملاء S KYO','نحن هنا لمساعدتك كوسيط ضامن لحقوق الزبون والتاجر.<br><b>واتساب الدعم المباشر:</b> +963 9XX XXX XXX')"><div>🎧</div>خدمة العملاء</div>
+      <div class="me-icon-item" onclick="showInfo('خدمة عملاء S KYO','نحن هنا لمساعدتك كوسيط ضامن لحقوق الزبون والتاجر.<br><b>واتساب الدعم المباشر:</b> +232 76 795495')"><div>🎧</div>خدمة العملاء</div>
       <div class="me-icon-item" onclick="showInfo('سياسة الخصوصية والوساطة','منصة S KYO تعمل كوسيط آمن بين التجار والزبائن في سوريا وأوروبا وآسيا. جميع بياناتك محمية بالكامل.')"><div>🛡️</div>الخصوصية</div>
       <div class="me-icon-item" onclick="logoutUser()"><div>🚪</div>خروج</div>
     </div>
@@ -200,7 +204,7 @@
     <h3 style="margin-bottom:12px">إعدادات الموقع والعملة</h3>
     <label style="font-size:12px">اختر منطقتك:</label>
     <select id="regionSelect" class="inp" onchange="updateCurrency()">
-      <option value="SY">سوريا (SY) - ليرة سورية / دولار</option>
+      <option value="SY">سوريا (SY) - دولار $</option>
       <option value="EU">أوروبا (EU) - يورو €</option>
       <option value="AS">آسيا والدول العربية - دولار $</option>
     </select>
@@ -208,9 +212,6 @@
   </div>
 </div>
 
-
-</body>
-</html>
 <div id="infoModal" class="modal">
   <div class="modal-card">
     <button class="close-btn" onclick="closeModal('infoModal')">&times;</button>
@@ -218,6 +219,7 @@
     <div id="infoBody" style="font-size:13px;color:#444;line-height:1.6"></div>
   </div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 </body>
