@@ -292,7 +292,7 @@ function sendOrderWhatsApp() {
             `💰 *المجموع الكلي:* ${currencySymbol}${total}`;
 
   let waUrl = `https://wa.me/${BROKER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-  window.open(waUrl, '_blank');
+  window.location.href = waUrl;
 
   cart = [];
   localStorage.setItem('skyo_cart', JSON.stringify(cart));
