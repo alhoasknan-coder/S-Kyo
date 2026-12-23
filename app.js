@@ -2,6 +2,8 @@ const SUPABASE_URL = 'https://pazsqjmesqdlrjxkgnzj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_nMTArAceJiyS98BmZWFchw_NH4x2i--';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const BROKER_WHATSAPP = '23276795495';
+
 let selectedRole = 'customer';
 let currentUser = null;
 let planConfig = JSON.parse(localStorage.getItem('skyo_plan')) || { plan: 'A', rate: 0 };
@@ -264,16 +266,34 @@ function removeCart(idx) {
   renderCart();
 }
 
-function payWith(method) {
-  const det = document.getElementById('payDetails');
-  det.classList.remove('hidden');
-  if (method === 'USDT') det.innerHTML = `<b>محفظة USDT (TRC20):</b><div style="background:#fff;padding:8px;margin:6px 0;border:1px solid #ddd">TYourWalletAddressHere123456</div><button class="btn-black" style="background:#16a34a" onclick="finishOrder('USDT')">تأكيد الدفع</button>`;
-  else if (method === 'ShamCash') det.innerHTML = `<b>حساب شام كاش (سوريا):</b><div style="background:#fff;padding:8px;margin:6px 0;border:1px solid #ddd">رقم الحساب: 09XXXXXXXX</div><button class="btn-black" style="background:#0284c7" onclick="finishOrder('شام كاش')">تأكيد التحويل</button>`;
-  else det.innerHTML = `<input type="text" class="inp" placeholder="رقم البطاقة البنكية (16 رقم)"><button class="btn-black" style="background:#7c3aed" onclick="finishOrder('بطاقة بنكية')">ادفع الآن</button>`;
-}
+function sendOrderWhatsApp() {
+  const name = document.getElementById('custName').value.trim();
+  const city = document.getElementById('custCity').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
 
-function finishOrder(method) {
-  alert('✅ تم تأكيد طلبك بنجاح عبر (' + method + ')!');
+  if (!name || !city || !phone) {
+    return alert('⚠️ يرجى كتابة الاسم والمدينة ورقم الهاتف لإتمام الطلب.');
+  }
+
+  let total = cart.reduce((s, i) => s + i.price, 0);
+  let itemsText = cart.map((item, idx) => 
+    `${idx + 1}. *${item.name}* | السعر: ${currencySymbol}${item.price} | التاجر: (${item.store})`
+  ).join('\n');
+
+  let msg = `🛍️ *طلب جديد من متجر S KYO*\n` +
+            `------------------------\n` +
+            `👤 *الزبون:* ${name}\n` +
+            `📍 *العنوان:* ${city}\n` +
+            `📞 *الهاتف:* ${phone}\n` +
+            `💵 *الدفع:* نقداً عند الاستلام\n` +
+            `------------------------\n` +
+            `📦 *المنتجات المطلوبة:*\n${itemsText}\n` +
+            `------------------------\n` +
+            `💰 *المجموع الكلي:* ${currencySymbol}${total}`;
+
+  let waUrl = `https://wa.me/${BROKER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank');
+
   cart = [];
   localStorage.setItem('skyo_cart', JSON.stringify(cart));
   renderCart();
